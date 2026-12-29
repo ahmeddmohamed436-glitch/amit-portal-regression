@@ -42,17 +42,25 @@ test.describe('Main navigation layout', { tag: '@responsive' }, () => {
     );
 
     test(`${BREAKPOINT - 1} px wide shows the mobile layout`, async ({ page, homePage, mainNav }) => {
-      await page.setViewportSize({ width: BREAKPOINT - 1, height: VIEWPORT_HEIGHT });
-      await homePage.goto();
-      await expect(mainNav.menuButton).toBeVisible();
-      for (const name of NAV_LINKS) await expect(mainNav.link(name)).toBeHidden();
+      await test.step('Open the home page one pixel below the breakpoint', async () => {
+        await page.setViewportSize({ width: BREAKPOINT - 1, height: VIEWPORT_HEIGHT });
+        await homePage.goto();
+      });
+      await test.step('Check the mobile layout', async () => {
+        await expect(mainNav.menuButton).toBeVisible();
+        for (const name of NAV_LINKS) await expect(mainNav.link(name)).toBeHidden();
+      });
     });
 
     test(`${BREAKPOINT} px wide shows the desktop layout`, async ({ page, homePage, mainNav }) => {
-      await page.setViewportSize({ width: BREAKPOINT, height: VIEWPORT_HEIGHT });
-      await homePage.goto();
-      await expect(mainNav.menuButton).toBeHidden();
-      for (const name of NAV_LINKS) await expect(mainNav.link(name)).toBeVisible();
+      await test.step('Open the home page exactly at the breakpoint', async () => {
+        await page.setViewportSize({ width: BREAKPOINT, height: VIEWPORT_HEIGHT });
+        await homePage.goto();
+      });
+      await test.step('Check the desktop layout', async () => {
+        await expect(mainNav.menuButton).toBeHidden();
+        for (const name of NAV_LINKS) await expect(mainNav.link(name)).toBeVisible();
+      });
     });
   });
 });

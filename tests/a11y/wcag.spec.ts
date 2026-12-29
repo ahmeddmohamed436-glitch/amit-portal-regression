@@ -120,10 +120,14 @@ test.describe('WCAG A and AA automated scan', { tag: '@a11y' }, () => {
 
 test.describe('Visible keyboard focus', { tag: '@a11y' }, () => {
   test('a service link on the home page shows a focus outline', async ({ homePage }) => {
-    await homePage.goto();
     const link = homePage.serviceLink('Renew a passport');
-    await link.focus();
-    await expect(link).toHaveCSS('outline-style', 'solid');
+    await test.step('Open the home page and focus the link', async () => {
+      await homePage.goto();
+      await link.focus();
+    });
+    await test.step('Check the outline', async () => {
+      await expect(link).toHaveCSS('outline-style', 'solid');
+    });
   });
 
   test(
@@ -131,10 +135,14 @@ test.describe('Visible keyboard focus', { tag: '@a11y' }, () => {
     { annotation: [recorded(FINDINGS.focusOutline)] },
     async ({ serviceDetailPage }) => {
       test.fail(true, `Known defect ${FINDINGS.focusOutline.id}, see a11y-findings-report.md`);
-      await serviceDetailPage.goto('passport-renewal');
-      await serviceDetailPage.startBooking.focus();
-      // The style is there or not as soon as the link has focus, so a short timeout is enough
-      await expect(serviceDetailPage.startBooking).toHaveCSS('outline-style', 'solid', { timeout: 1000 });
+      await test.step('Open the service page and focus the link', async () => {
+        await serviceDetailPage.goto('passport-renewal');
+        await serviceDetailPage.startBooking.focus();
+      });
+      await test.step('Check the outline', async () => {
+        // The style is there or not as soon as the link has focus, so a short timeout is enough
+        await expect(serviceDetailPage.startBooking).toHaveCSS('outline-style', 'solid', { timeout: 1000 });
+      });
     },
   );
 });
