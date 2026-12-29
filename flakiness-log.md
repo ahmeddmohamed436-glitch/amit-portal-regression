@@ -13,7 +13,7 @@ No test was flaky in the recorded run.
 | Failed | 0 |
 | Flaky | 0 |
 | Skipped | 45 (9 skips in each of 5 repeats) |
-| Duration | 4.0 minutes |
+| Duration | 3.4 minutes |
 | Output | [evidence/stability-run.txt](evidence/stability-run.txt) |
 
 ## Problems found during development

@@ -154,6 +154,8 @@ npx playwright test --grep "home page looks like" --update-snapshots
 
 ![Visual diff of fault V1](evidence/visual-diff-fault-V1.png)
 
+The HTML report of that failing run is in [evidence/html-report-failing-run-V1.png](evidence/html-report-failing-run-V1.png).
+
 ## Final repeated run
 
 | Item | Result |

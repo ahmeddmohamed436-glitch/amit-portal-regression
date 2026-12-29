@@ -75,7 +75,7 @@ Fault: Breakpoint set one pixel too high (881)
 Run: npx playwright test --project=chromium --grep "px wide shows"
 Result: 1 failed, 1 expected to fail -> CAUGHT
 
-1) [chromium] › tests\responsive\navigation.spec.ts:44:5 › Main navigation layout › at the layout breakpoint › 880 px wide shows the mobile layout @responsive
+1) [chromium] › tests\responsive\navigation.spec.ts:44:5 › Main navigation layout › at the layout breakpoint › 880 px wide shows the mobile layout @responsive › Check the mobile layout
     Error: expect(locator).toBeVisible() failed
     Locator:  getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Menu', includeHidden: true })
     Expected: visible
@@ -86,7 +86,7 @@ Fault: Breakpoint set one pixel too low (879)
 Run: npx playwright test --project=chromium --grep "px wide shows"
 Result: 1 failed, 1 expected to fail -> CAUGHT
 
-1) [chromium] › tests\responsive\navigation.spec.ts:51:5 › Main navigation layout › at the layout breakpoint › 879 px wide shows the desktop layout @responsive
+1) [chromium] › tests\responsive\navigation.spec.ts:55:5 › Main navigation layout › at the layout breakpoint › 879 px wide shows the desktop layout @responsive › Check the desktop layout
     Error: expect(locator).toBeHidden() failed
     Locator:  getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Menu', includeHidden: true })
     Expected: hidden
@@ -97,26 +97,26 @@ Fault: CSS change injected with page.addStyleTag before every snapshot
 Run: npx playwright test --project=chromium --grep "@visual"
 Result: 4 failed, 4 expected to fail -> CAUGHT
 
-1) [chromium] › tests\visual\visual.spec.ts:21:3 › Appearance of the portal › site header looks like its approved baseline @visual
+1) [chromium] › tests\visual\visual.spec.ts:29:3 › Appearance of the portal › site header looks like its approved baseline @visual › Compare the header with its baseline
     Error: expect(locator).toHaveScreenshot(expected) failed
     Locator: getByRole('banner')
       56116 pixels (ratio 0.74 of all image pixels) are different.
     Expected: snapshots\chromium\win32\site-header.png
     Received: test-results\seed-V1\visual-visual-Appearance-o-8d171--like-its-approved-baseline-chromium\site-header-actual.png
 
-2) [chromium] › tests\visual\visual.spec.ts:27:3 › Appearance of the portal › service centres error message looks like its approved baseline @visual
+2) [chromium] › tests\visual\visual.spec.ts:37:3 › Appearance of the portal › service centres error message looks like its approved baseline @visual › Compare the full page with its baseline
     Error: expect(page).toHaveScreenshot(expected) failed
       154648 pixels (ratio 0.17 of all image pixels) are different.
     Expected: snapshots\chromium\win32\centres-error-full-page.png
     Received: test-results\seed-V1\visual-visual-Appearance-o-9b856--like-its-approved-baseline-chromium\centres-error-full-page-actual.png
 
-3) [chromium] › tests\visual\visual.spec.ts:7:3 › Appearance of the portal › home page looks like its approved baseline @visual
+3) [chromium] › tests\visual\visual.spec.ts:7:3 › Appearance of the portal › home page looks like its approved baseline @visual › Compare the full page with its baseline
     Error: expect(page).toHaveScreenshot(expected) failed
       172174 pixels (ratio 0.16 of all image pixels) are different.
     Expected: snapshots\chromium\win32\home-full-page.png
     Received: test-results\seed-V1\visual-visual-Appearance-o-4893e--like-its-approved-baseline-chromium\home-full-page-actual.png
 
-4) [chromium] › tests\visual\visual.spec.ts:14:3 › Appearance of the portal › service centres page looks like its approved baseline @visual
+4) [chromium] › tests\visual\visual.spec.ts:18:3 › Appearance of the portal › service centres page looks like its approved baseline @visual › Compare the full page with its baseline
     Error: expect(page).toHaveScreenshot(expected) failed
       439325 pixels (ratio 0.38 of all image pixels) are different.
     Expected: snapshots\chromium\win32\centres-full-page.png
@@ -127,8 +127,8 @@ Fault: Accessible name of the logo link removed with page.evaluate
 Run: npx playwright test --project=chromium --grep "(detail|confirmation|centres) page.* has no automatic"
 Result: 4 failed, 4 expected to fail -> CAUGHT
 
-1) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › service centres page has no automatic violations @a11y › Scan it with axe
-    Error: axe violations on the service centres page
+1) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › service centres page in its error state has no automatic violations @a11y › Scan it with axe
+    Error: axe violations on the service centres page in its error state
     - Expected  - 1
     + Received  + 3
     + Array [
@@ -143,8 +143,8 @@ Result: 4 failed, 4 expected to fail -> CAUGHT
     +   "link-name [serious] on 1 element(s)",
     + ]
 
-3) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › service centres page in its error state has no automatic violations @a11y › Scan it with axe
-    Error: axe violations on the service centres page in its error state
+3) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › service centres page has no automatic violations @a11y › Scan it with axe
+    Error: axe violations on the service centres page
     - Expected  - 1
     + Received  + 3
     + Array [
@@ -164,20 +164,20 @@ Fault: Page language removed with page.evaluate
 Run: npx playwright test --project=chromium --grep "has no violation other than"
 Result: 4 failed, 4 expected to fail -> CAUGHT
 
-1) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › services page has no violation other than A11Y-004 @a11y › Scan it with axe
+1) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › booking form has no violation other than A11Y-001 @a11y › Scan it with axe
+    Error: axe rules violated on the booking form
+    - Expected  - 0
+    + Received  + 1
+    +   "html-has-lang",
+
+2) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › services page has no violation other than A11Y-004 @a11y › Scan it with axe
     Error: axe rules violated on the services page
     - Expected  - 0
     + Received  + 1
     +   "html-has-lang",
 
-2) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › home page has no violation other than A11Y-002 @a11y › Scan it with axe
+3) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › home page has no violation other than A11Y-002 @a11y › Scan it with axe
     Error: axe rules violated on the home page
-    - Expected  - 0
-    + Received  + 1
-    +   "html-has-lang",
-
-3) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › booking form has no violation other than A11Y-001 @a11y › Scan it with axe
-    Error: axe rules violated on the booking form
     - Expected  - 0
     + Received  + 1
     +   "html-has-lang",
@@ -210,10 +210,10 @@ Fault: Focus outline removed from the tile link and repaired on Start your booki
 Run: npx playwright test --project=chromium --grep "focus outline"
 Result: 2 failed, 2 expected to fail -> CAUGHT
 
-1) [chromium] › tests\a11y\wcag.spec.ts:130:3 › Visible keyboard focus › the Start your booking link shows a focus outline @a11y
+1) [chromium] › tests\a11y\wcag.spec.ts:134:3 › Visible keyboard focus › the Start your booking link shows a focus outline @a11y
     Expected to fail, but passed.
 
-2) [chromium] › tests\a11y\wcag.spec.ts:122:3 › Visible keyboard focus › a service link on the home page shows a focus outline @a11y
+2) [chromium] › tests\a11y\wcag.spec.ts:122:3 › Visible keyboard focus › a service link on the home page shows a focus outline @a11y › Check the outline
     Error: expect(locator).toHaveCSS(expected) failed
     Locator:  getByRole('main').getByRole('link', { name: 'Renew a passport', exact: true })
     Expected: "solid"
