@@ -160,7 +160,7 @@ npx playwright test --grep "home page looks like" --update-snapshots
 |---|---|
 | Command | `npx playwright test --repeat-each=5 --workers=4 --retries=2 --fail-on-flaky-tests` |
 | Date | 29 December 2026 |
-| Portal | Build 1.0.0, started with `node src/server.js` from `apps/gov-portal` |
+| Portal | Build 1.0.0, started with a clean `docker compose up -d`; suite installed with `npm ci` in a fresh clone |
 | Passed | 730 |
 | Failed | 0 |
 | Flaky | 0 |
