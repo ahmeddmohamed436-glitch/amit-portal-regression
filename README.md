@@ -170,6 +170,10 @@ The passed total includes the tests marked `test.fail`, which failed as expected
 
 ![HTML report of the repeated run](evidence/html-report.png)
 
+## AI usage
+
+An AI assistant (Claude Code) wrote most of the code, tests and documents in this repository and ran the recorded checks. The checks that back its work are the seeded faults, the repeated parallel run and the evidence folder.
+
 ## Versions
 
 | Tool | Version |
