@@ -1,0 +1,24 @@
+{
+  "name": "amit-portal-regression",
+  "version": "1.0.0",
+  "description": "Playwright regression and accessibility suite for the CivicPortal demo",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "stability": "playwright test --repeat-each=5 --workers=4 --retries=2 --fail-on-flaky-tests",
+    "report": "playwright show-report",
+    "seed-faults": "node scripts/seed-faults.mjs",
+    "evidence": "node scripts/capture-evidence.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "typescript": "7.1.2"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

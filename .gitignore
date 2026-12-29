@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+# Saved sessions must never be committed (the portal has no login, this is a safeguard)
+playwright/.auth/
+.env
