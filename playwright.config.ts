@@ -11,8 +11,10 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/../snapshots/{projectName}/{platform}/{arg}{ext}',
   expect: {
     toHaveScreenshot: {
-      // Allows small anti-aliasing noise only. This is the single tolerance of the suite.
+      // Allows small anti-aliasing noise only. The tolerance is set only here.
       maxDiffPixelRatio: 0.01,
+      // Stricter than the default 0.2, which did not notice a white panel turning pale pink (fault V1).
+      threshold: 0.1,
       animations: 'disabled',
     },
   },
