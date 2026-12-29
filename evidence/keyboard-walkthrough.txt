@@ -1,0 +1,121 @@
+Keyboard walkthrough, Chromium 161.0.8219.4, 1280 x 720 unless stated
+Each line: accessible label text | element | focus outline
+
+## Home
+ 1. Skip to main content | a.skip-link | solid 3px
+ 2. CivicPortal | a.brand | solid 3px
+ 3. Home | a | solid 3px
+ 4. Services | a | solid 3px
+ 5. Service centres | a | solid 3px
+ 6. Book an appointment | a | solid 3px
+ 7. Renew a passport | a | solid 3px
+ 8. (NO NAME) | a.tile-go | solid 3px
+ 9. Replace a national ID card | a | solid 3px
+10. (NO NAME) | a.tile-go | solid 3px
+11. Request a birth certificate copy | a | solid 3px
+12. (NO NAME) | a.tile-go | solid 3px
+13. Browse every service | a | solid 3px
+14. Find a service centre | a.button-link | solid 3px
+
+## Services
+ 1. Skip to main content | a.skip-link | solid 3px
+ 2. CivicPortal | a.brand | solid 3px
+ 3. Home | a | solid 3px
+ 4. Services | a | solid 3px
+ 5. Service centres | a | solid 3px
+ 6. Book an appointment | a | solid 3px
+ 7. Renew a passport | a | solid 3px
+ 8. Replace a national ID card | a | solid 3px
+ 9. Request a birth certificate copy | a | solid 3px
+10. Request a marriage certificate copy | a | solid 3px
+11. Renew a vehicle licence | a | solid 3px
+12. Apply for a small business permit | a | solid 3px
+
+## Service detail
+ 1. Skip to main content | a.skip-link | solid 3px
+ 2. CivicPortal | a.brand | solid 3px
+ 3. Home | a | solid 3px
+ 4. Services | a | solid 3px
+ 5. Service centres | a | solid 3px
+ 6. Book an appointment | a | solid 3px
+ 7. Back to the service list | a | solid 3px
+ 8. Start your booking | a.cta | NO VISIBLE OUTLINE
+
+## Booking form
+ 1. Skip to main content | a.skip-link | solid 3px
+ 2. CivicPortal | a.brand | solid 3px
+ 3. Home | a | solid 3px
+ 4. Services | a | solid 3px
+ 5. Service centres | a | solid 3px
+ 6. Book an appointment | a | solid 3px
+ 7. Service | select#service | solid 3px
+ 8. Full name | input#fullName | solid 3px
+ 9. National ID number | input#nationalId | solid 3px
+10. Email address | input#email | solid 3px
+11. Phone number (optional) | input#phone | solid 3px
+12. Morning (09:00 to 12:00) | input#timeSlot-morning | solid 3px
+13. (NO NAME) | input#confirm | solid 3px
+14. Send request | button.button | solid 3px
+
+## Service centres
+ 1. Skip to main content | a.skip-link | solid 3px
+ 2. CivicPortal | a.brand | solid 3px
+ 3. Home | a | solid 3px
+ 4. Services | a | solid 3px
+ 5. Service centres | a | solid 3px
+ 6. Book an appointment | a | solid 3px
+
+## Service centres, error state
+ 1. Skip to main content | a.skip-link | solid 3px
+ 2. CivicPortal | a.brand | solid 3px
+ 3. Home | a | solid 3px
+ 4. Services | a | solid 3px
+ 5. Service centres | a | solid 3px
+ 6. Book an appointment | a | solid 3px
+ 7. Try again | button#centres-retry | solid 3px
+
+## Booking form completed with the keyboard only
+Reached: Appointment request received (AP-F92570)
+
+## Booking confirmation
+ 1. Skip to main content | a.skip-link | solid 3px
+ 2. CivicPortal | a.brand | solid 3px
+ 3. Home | a | solid 3px
+ 4. Services | a | solid 3px
+ 5. Service centres | a | solid 3px
+ 6. Book an appointment | a | solid 3px
+ 7. Find a service centre | a | solid 3px
+
+## Booking form with errors
+Focus after sending an empty form: div#error-summary
+Focus after Enter on the first error link: select#service
+
+## Skip link
+Focus after Enter on "Skip to main content": main#main
+
+## Menu button at 390 px
+Third Tab stop: Menu
+After Enter and Tab: Home
+
+## Sideways scrolling at 320 px
+/: content 320 px wide
+/services: content 320 px wide
+/services/passport-renewal: content 320 px wide
+/book: content 320 px wide
+/centres: content 320 px wide
+
+## A11Y-001
+Accessibility tree of the field:
+- checkbox
+- text: I confirm that the information I have given is correct
+Ticked after a click on its text: false
+
+## A11Y-002
+Accessibility tree of the first tile:
+- listitem:
+  - heading "Renew a passport" [level=3]:
+    - link "Renew a passport":
+      - /url: /services/passport-renewal
+  - paragraph: Renew an adult passport that has expired or will expire within six months.
+  - link:
+    - /url: /services/passport-renewal

@@ -1,0 +1,254 @@
+=== S1 @smoke
+Fault: Home page object opens /services instead of /
+Run: npx playwright test --project=chromium --grep "home page shows"
+Result: 1 failed, 1 expected to fail -> CAUGHT
+
+1) [chromium] › tests\smoke\smoke.spec.ts:6:3 › Key pages of the portal › home page shows its heading and the three popular services @smoke › Check the heading and the popular services
+    Error: expect(locator).toHaveText(expected) failed
+    Locator:  getByRole('heading', { level: 1 })
+    Expected: "Government services, in one place"
+    Received: "Services"
+
+=== S2 @smoke
+Fault: Wrong fee expected; confirmation box never ticked
+Run: npx playwright test --project=chromium --grep "a service page shows|shows a reference"
+Result: 2 failed, 2 expected to fail -> CAUGHT
+
+1) [chromium] › tests\smoke\smoke.spec.ts:18:3 › Key pages of the portal › a service page shows its fee and opens the form with that service selected @smoke › Check the service facts
+    Error: expect(locator).toHaveText(expected) failed
+    Locator:  getByRole('main').locator('dl > div').filter({ has: getByRole('term').filter({ hasText: 'Fee' }) }).getByRole('definition')
+    Expected: "400 EGP"
+    Received: "450 EGP"
+
+2) [chromium] › tests\smoke\smoke.spec.ts:39:3 › Key pages of the portal › sending a complete booking form shows a reference number @smoke › Check the confirmation
+    Error: expect(locator).toContainText(expected) failed
+    Locator: getByRole('status')
+    Expected substring: "Appointment request received"
+    Error: element(s) not found
+
+=== S3 @smoke
+Fault: Form is not sent; API answers with an empty list
+Run: npx playwright test --project=chromium --grep "empty booking form|five centres"
+Result: 2 failed, 2 expected to fail -> CAUGHT
+
+1) [chromium] › tests\smoke\smoke.spec.ts:52:3 › Key pages of the portal › sending an empty booking form lists every missing answer @smoke › Check the error summary
+    Error: expect(locator).toBeFocused() failed
+    Locator: getByRole('alert')
+    Expected: focused
+    Error: element(s) not found
+
+2) [chromium] › tests\smoke\smoke.spec.ts:70:3 › Key pages of the portal › service centres page lists the five centres from the API @smoke › Check the names and one full entry
+    Error: expect(locator).toHaveText(expected) failed
+    Locator: getByRole('list', { name: 'Service centres' }).getByRole('listitem').getByRole('heading', { level: 2 })
+    - Expected  - 7
+    + Received  + 1
+    -   "Central Service Centre",
+    -   "Riverside Service Centre",
+    -   "North Gate Service Centre",
+    -   "Old Market Service Centre",
+    -   "Airport Road Service Centre",
+
+=== R1 @responsive
+Fault: Viewport narrowed to 700 px in the desktop test
+Run: npx playwright test --project=chromium --grep "desktop layout shows every"
+Result: 1 failed, 1 expected to fail -> CAUGHT
+
+1) [chromium] › tests\responsive\navigation.spec.ts:9:3 › Main navigation layout › desktop layout shows every link and no Menu button @responsive › Check the full navigation
+    Error: expect(locator).toBeVisible() failed
+    Locator:  getByRole('navigation', { name: 'Main' }).getByRole('link', { name: 'Home', exact: true, includeHidden: true })
+    Expected: visible
+    Received: hidden
+
+=== R2 @responsive
+Fault: Viewport widened to 1000 px in the phone test
+Run: npx playwright test --project=mobile-chrome --grep "phone layout hides"
+Result: 1 failed, 1 expected to fail -> CAUGHT
+
+1) [mobile-chrome] › tests\responsive\navigation.spec.ts:18:3 › Main navigation layout › phone layout hides the links until the Menu button is pressed @responsive › Open the home page and check the closed menu
+    Error: expect(locator).toBeVisible() failed
+    Locator:  getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Menu', includeHidden: true })
+    Expected: visible
+    Received: hidden
+
+=== R3 @responsive
+Fault: Breakpoint set one pixel too high (881)
+Run: npx playwright test --project=chromium --grep "px wide shows"
+Result: 1 failed, 1 expected to fail -> CAUGHT
+
+1) [chromium] › tests\responsive\navigation.spec.ts:44:5 › Main navigation layout › at the layout breakpoint › 880 px wide shows the mobile layout @responsive
+    Error: expect(locator).toBeVisible() failed
+    Locator:  getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Menu', includeHidden: true })
+    Expected: visible
+    Received: hidden
+
+=== R4 @responsive
+Fault: Breakpoint set one pixel too low (879)
+Run: npx playwright test --project=chromium --grep "px wide shows"
+Result: 1 failed, 1 expected to fail -> CAUGHT
+
+1) [chromium] › tests\responsive\navigation.spec.ts:51:5 › Main navigation layout › at the layout breakpoint › 879 px wide shows the desktop layout @responsive
+    Error: expect(locator).toBeHidden() failed
+    Locator:  getByRole('navigation', { name: 'Main' }).getByRole('button', { name: 'Menu', includeHidden: true })
+    Expected: hidden
+    Received: visible
+
+=== V1 @visual
+Fault: CSS change injected with page.addStyleTag before every snapshot
+Run: npx playwright test --project=chromium --grep "@visual"
+Result: 4 failed, 4 expected to fail -> CAUGHT
+
+1) [chromium] › tests\visual\visual.spec.ts:21:3 › Appearance of the portal › site header looks like its approved baseline @visual
+    Error: expect(locator).toHaveScreenshot(expected) failed
+    Locator: getByRole('banner')
+      56116 pixels (ratio 0.74 of all image pixels) are different.
+    Expected: snapshots\chromium\win32\site-header.png
+    Received: test-results\seed-V1\visual-visual-Appearance-o-8d171--like-its-approved-baseline-chromium\site-header-actual.png
+
+2) [chromium] › tests\visual\visual.spec.ts:27:3 › Appearance of the portal › service centres error message looks like its approved baseline @visual
+    Error: expect(page).toHaveScreenshot(expected) failed
+      154648 pixels (ratio 0.17 of all image pixels) are different.
+    Expected: snapshots\chromium\win32\centres-error-full-page.png
+    Received: test-results\seed-V1\visual-visual-Appearance-o-9b856--like-its-approved-baseline-chromium\centres-error-full-page-actual.png
+
+3) [chromium] › tests\visual\visual.spec.ts:7:3 › Appearance of the portal › home page looks like its approved baseline @visual
+    Error: expect(page).toHaveScreenshot(expected) failed
+      172174 pixels (ratio 0.16 of all image pixels) are different.
+    Expected: snapshots\chromium\win32\home-full-page.png
+    Received: test-results\seed-V1\visual-visual-Appearance-o-4893e--like-its-approved-baseline-chromium\home-full-page-actual.png
+
+4) [chromium] › tests\visual\visual.spec.ts:14:3 › Appearance of the portal › service centres page looks like its approved baseline @visual
+    Error: expect(page).toHaveScreenshot(expected) failed
+      439325 pixels (ratio 0.38 of all image pixels) are different.
+    Expected: snapshots\chromium\win32\centres-full-page.png
+    Received: test-results\seed-V1\visual-visual-Appearance-o-d2905--like-its-approved-baseline-chromium\centres-full-page-actual.png
+
+=== A1 @a11y
+Fault: Accessible name of the logo link removed with page.evaluate
+Run: npx playwright test --project=chromium --grep "(detail|confirmation|centres) page.* has no automatic"
+Result: 4 failed, 4 expected to fail -> CAUGHT
+
+1) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › service centres page has no automatic violations @a11y › Scan it with axe
+    Error: axe violations on the service centres page
+    - Expected  - 1
+    + Received  + 3
+    + Array [
+    +   "link-name [serious] on 1 element(s)",
+    + ]
+
+2) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › service detail page has no automatic violations @a11y › Scan it with axe
+    Error: axe violations on the service detail page
+    - Expected  - 1
+    + Received  + 3
+    + Array [
+    +   "link-name [serious] on 1 element(s)",
+    + ]
+
+3) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › service centres page in its error state has no automatic violations @a11y › Scan it with axe
+    Error: axe violations on the service centres page in its error state
+    - Expected  - 1
+    + Received  + 3
+    + Array [
+    +   "link-name [serious] on 1 element(s)",
+    + ]
+
+4) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › booking confirmation page has no automatic violations @a11y › Scan it with axe
+    Error: axe violations on the booking confirmation page
+    - Expected  - 1
+    + Received  + 3
+    + Array [
+    +   "link-name [serious] on 1 element(s)",
+    + ]
+
+=== A2 @a11y
+Fault: Page language removed with page.evaluate
+Run: npx playwright test --project=chromium --grep "has no violation other than"
+Result: 4 failed, 4 expected to fail -> CAUGHT
+
+1) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › services page has no violation other than A11Y-004 @a11y › Scan it with axe
+    Error: axe rules violated on the services page
+    - Expected  - 0
+    + Received  + 1
+    +   "html-has-lang",
+
+2) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › home page has no violation other than A11Y-002 @a11y › Scan it with axe
+    Error: axe rules violated on the home page
+    - Expected  - 0
+    + Received  + 1
+    +   "html-has-lang",
+
+3) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › booking form has no violation other than A11Y-001 @a11y › Scan it with axe
+    Error: axe rules violated on the booking form
+    - Expected  - 0
+    + Received  + 1
+    +   "html-has-lang",
+
+4) [chromium] › tests\a11y\wcag.spec.ts:105:5 › WCAG A and AA automated scan › booking form with errors has no violation other than A11Y-001 @a11y › Scan it with axe
+    Error: axe rules violated on the booking form with errors
+    - Expected  - 0
+    + Received  + 1
+    +   "html-has-lang",
+
+=== A3 @a11y
+Fault: The three recorded defects repaired in the page, so test.fail must flip
+Run: npx playwright test --project=chromium --grep "(home page|services page|booking form|with errors) has no automatic"
+Result: 4 failed, 4 expected to fail -> CAUGHT
+
+1) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › booking form has no automatic violations @a11y
+    Expected to fail, but passed.
+
+2) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › services page has no automatic violations @a11y
+    Expected to fail, but passed.
+
+3) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › home page has no automatic violations @a11y
+    Expected to fail, but passed.
+
+4) [chromium] › tests\a11y\wcag.spec.ts:85:5 › WCAG A and AA automated scan › booking form with errors has no automatic violations @a11y
+    Expected to fail, but passed.
+
+=== A4 @a11y
+Fault: Focus outline removed from the tile link and repaired on Start your booking
+Run: npx playwright test --project=chromium --grep "focus outline"
+Result: 2 failed, 2 expected to fail -> CAUGHT
+
+1) [chromium] › tests\a11y\wcag.spec.ts:130:3 › Visible keyboard focus › the Start your booking link shows a focus outline @a11y
+    Expected to fail, but passed.
+
+2) [chromium] › tests\a11y\wcag.spec.ts:122:3 › Visible keyboard focus › a service link on the home page shows a focus outline @a11y
+    Error: expect(locator).toHaveCSS(expected) failed
+    Locator:  getByRole('main').getByRole('link', { name: 'Renew a passport', exact: true })
+    Expected: "solid"
+    Received: "none"
+
+=== N1 @network
+Fault: Every mock changed: one centre instead of none, 200 instead of 500, no abort, empty list after the delay
+Run: npx playwright test --project=chromium --grep "@network"
+Result: 4 failed, 4 expected to fail -> CAUGHT
+
+1) [chromium] › tests\network\centres-states.spec.ts:8:3 › Service centres page states › an empty list shows the empty message and no centres @network › Check the empty state
+    Error: expect(locator).toBeVisible() failed
+    Locator:  getByText('No service centres are listed at the moment.')
+    Expected: visible
+    Received: hidden
+
+2) [chromium] › tests\network\centres-states.spec.ts:25:5 › Service centres page states › a server error (status 500) shows an alert, and Try again loads the list @network › Check the error state
+    Error: expect(locator).toHaveText(expected) failed
+    Locator: getByRole('alert')
+    Expected: "We could not load the service centres. Check your connection and try again."
+    Error: element(s) not found
+
+3) [chromium] › tests\network\centres-states.spec.ts:45:3 › Service centres page states › a slow answer shows the loading message, then the list @network › Let the request continue and check the list
+    Error: expect(locator).toHaveText(expected) failed
+    Locator: getByRole('list', { name: 'Service centres' }).getByRole('listitem').getByRole('heading', { level: 2 })
+    - Expected  - 7
+    + Received  + 1
+    -   "Central Service Centre",
+    -   "Riverside Service Centre",
+    -   "North Gate Service Centre",
+    -   "Old Market Service Centre",
+    -   "Airport Road Service Centre",
+
+4) [chromium] › tests\network\centres-states.spec.ts:25:5 › Service centres page states › a lost connection shows an alert, and Try again loads the list @network › Check the error state
+    Error: expect(locator).toHaveText(expected) failed
+    Locator: getByRole('alert')
+    Expected: "We could not load the service centres. Check your connection and try again."
+    Error: element(s) not found
